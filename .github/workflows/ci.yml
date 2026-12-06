@@ -26,7 +26,7 @@ env:
   # The UxPlay release this repository builds (Renovate: github-tags
   # FDH2/UxPlay; renovate.json). auto-release puts it in the version as
   # build metadata.
-  UXPLAY_VERSION: "1.73.7"
+  UXPLAY_VERSION: "dcbeb072d537521037d9a3f99e9ce00cf0a93b71"
   # dns_sd.h only (scripts/build.sh): any mDNSResponder release has the
   # DNSService*/TXTRecord* declarations UxPlay uses.
   MDNSRESPONDER_TAG: "mDNSResponder-2881.120.11"

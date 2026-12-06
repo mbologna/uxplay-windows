@@ -11,7 +11,10 @@ set -euo pipefail
 version=$1 mdns_tag=$2 out=$3
 work=$(mktemp -d)
 
-curl -sSfL -o "$work/src.tar.gz" "https://github.com/FDH2/UxPlay/archive/refs/tags/v$version.tar.gz"
+# TEST ONLY: a 40-hex version is an upstream commit, not a release tag.
+if [[ $version =~ ^[0-9a-f]{40}$ ]]; then url="https://github.com/FDH2/UxPlay/archive/$version.tar.gz"
+else url="https://github.com/FDH2/UxPlay/archive/refs/tags/v$version.tar.gz"; fi
+curl -sSfL -o "$work/src.tar.gz" "$url"
 tar -xzf "$work/src.tar.gz" -C "$work"
 src="$work/UxPlay-$version"
 
