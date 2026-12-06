@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>mbologna/.github//renovate-config.json"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The UxPlay release CI builds (UXPLAY_VERSION in ci.yml). Its tags are vX.Y.Z.",
+      "managerFilePatterns": ["/(^|/)\\.github/workflows/ci\\.yml$/"],
+      "matchStrings": ["UXPLAY_VERSION: \"(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "FDH2/UxPlay",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "The mDNSResponder release dns_sd.h comes from (MDNSRESPONDER_TAG in ci.yml).",
+      "managerFilePatterns": ["/(^|/)\\.github/workflows/ci\\.yml$/"],
+      "matchStrings": ["MDNSRESPONDER_TAG: \"(?<currentValue>mDNSResponder-[^\"]+)\""],
+      "depNameTemplate": "apple-oss-distributions/mDNSResponder",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "regex:^mDNSResponder-(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "An UxPlay minor is a feature release of this bundle (VERSIONING.md in mbologna/.github: an upstream update bumps by its own impact). Committed as feat, auto-release makes it a minor. Patches keep the preset's chore(deps) and release a patch.",
+      "matchDepNames": ["FDH2/UxPlay"],
+      "matchUpdateTypes": ["minor"],
+      "commitMessagePrefix": "feat(deps):"
+    },
+    {
+      "description": "An UxPlay major is a breaking change for this bundle's users. Committed as a breaking feat, auto-release makes it a major.",
+      "matchDepNames": ["FDH2/UxPlay"],
+      "matchUpdateTypes": ["major"],
+      "commitMessagePrefix": "feat(deps)!:"
+    }
+  ]
+}
