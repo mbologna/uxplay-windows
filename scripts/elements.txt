@@ -26,3 +26,11 @@ souphttpsrc
 hlsdemux2
 tsdemux
 qtdemux
+level
+jpegdec
+imagefreeze
+textoverlay
+playbin3
+mp4mux
+filesink
+fakesink

@@ -39,11 +39,13 @@ cp /ucrt64/lib/gio/modules/libgioopenssl.dll "$out/lib/gio/modules/"
 
 # Only the plugins UxPlay's pipelines use (scripts/elements.txt lists the
 # elements CI checks for): mirroring (h264/h265 parse, D3D11/D3D12 decode
-# and display, libav fallback), audio (AAC-ELD, ALAC, WASAPI/DirectSound) and
-# the HLS mode (playbin, HTTP, HLS and TS/MP4 demux).
+# and display, libav fallback), audio (AAC-ELD, ALAC, the level meter,
+# WASAPI/DirectSound), the cover art shown during audio-only streaming (JPEG,
+# imagefreeze, text overlay) and the HLS mode (playbin, HTTP, HLS and TS/MP4
+# demux). UxPlay builds all of these pipelines at startup.
 for p in coreelements \
-  app audioconvert audioresample playback pbtypes typefindfunctions videoconvertscale volume \
-  autodetect directsound soup adaptivedemux2 isomp4 audioparsers videofilter \
+  app audioconvert audioresample playback pbtypes typefindfunctions videoconvertscale volume pango \
+  autodetect directsound soup adaptivedemux2 isomp4 audioparsers videofilter level jpeg imagefreeze \
   videoparsersbad d3d11 d3d12 wasapi wasapi2 mpegtsdemux \
   libav; do
   cp "/ucrt64/lib/gstreamer-1.0/libgst$p.dll" "$out/lib/gstreamer-1.0/"
