@@ -27,7 +27,11 @@ curl -sSfL -o "$sdk/Include/dns_sd.h" \
 echo 'static int uxplay_windows_unused;' | gcc -c -x c - -o "$work/empty.o"
 ar rcs "$sdk/Lib/x64/dnssd.lib" "$work/empty.o"
 
-BONJOUR_SDK_HOME=$(cygpath -m "$sdk") cmake -S "$src" -B "$work/build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+# NO_MARCH_NATIVE: UxPlay otherwise compiles with -march=native, for the CI
+# runner's CPU, and the binary dies with an illegal instruction on older ones
+# (an Ivy Bridge, 2026-12-06). Generic x86-64 runs everywhere.
+BONJOUR_SDK_HOME=$(cygpath -m "$sdk") cmake -S "$src" -B "$work/build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DNO_MARCH_NATIVE=ON
 ninja -C "$work/build"
 
 rm -rf "$out"

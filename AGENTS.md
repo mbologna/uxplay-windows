@@ -18,6 +18,10 @@ SemVer with the upstream UxPlay version as build metadata: `vX.Y.Z+up<UxPlay ver
 
 ## Changing the bundle
 
+- Keep `-DNO_MARCH_NATIVE=ON` in `scripts/build.sh`: the runner's CPU is newer than the machines
+  the zip runs on, and a `-march=native` build crashes there with an illegal instruction, which
+  CI can't catch.
+
 - A new GStreamer element UxPlay needs: add its plugin to the list in `scripts/build.sh` and the
   element to `scripts/elements.txt`, so CI proves it's there.
 - The smoke test must keep running outside MSYS2 (plain PATH): that's what proves the zip is
