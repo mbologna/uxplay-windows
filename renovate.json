@@ -6,9 +6,9 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "The UxPlay release CI builds (UXPLAY_VERSION in ci.yml). Its tags are vX.Y.Z.",
+      "description": "The UxPlay release CI builds (UXPLAY_VERSION in ci.yml). Its tags are vX.Y.Z. The value starts with a digit, so the release job's sed, which quotes the same key, is not read as a second dependency.",
       "managerFilePatterns": ["/(^|/)\\.github/workflows/ci\\.yml$/"],
-      "matchStrings": ["UXPLAY_VERSION: \"(?<currentValue>[^\"]+)\""],
+      "matchStrings": ["UXPLAY_VERSION: \"(?<currentValue>\\d[^\"]*)\""],
       "depNameTemplate": "FDH2/UxPlay",
       "datasourceTemplate": "github-tags",
       "extractVersionTemplate": "^v(?<version>.+)$"
