@@ -94,7 +94,7 @@ jobs:
     permissions:
       contents: write
       actions: write
-    uses: mbologna/.github/.github/workflows/auto-release.yml@fa4608cbce429be870ae018fd43c70fcee44d110 # main
+    uses: mbologna/.github/.github/workflows/auto-release.yml@b17b59b250b5b13f6a681bb0b3ced319db43d201 # main
     with:
       strategy: conventional
       metadata_command: >-
